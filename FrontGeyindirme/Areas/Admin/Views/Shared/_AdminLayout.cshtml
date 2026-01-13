@@ -1,0 +1,296 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"/>
+    <title>@ViewData["Title"] - Admin Panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial,sans-serif;
+            
+        }
+        .nav-list li {
+            margin-bottom: 5px;
+        }
+
+        .nav-list a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            color: #ffffff;
+            border-radius: 8px;
+            transition: 0.2s ease;
+            /* Make link fill the entire li */
+            display: block; /* important */
+            width: 100%;
+            text-decoration: none;
+        }
+
+            .nav-list a:hover{
+                color: #ecf0f1;
+                text-decoration: underline;
+
+            }
+        body {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            grid-template-rows: 60px 1fr 40px;
+            min-height: 100vh;
+            background: #f4f4f4;
+        }
+
+        /* Sidebar */
+        nav.sidebar {
+            grid-row: 1/4;
+            background: #2c3e50;
+            color: #ecf0f1;
+            display: flex;
+            flex-direction: column;
+        }
+
+            nav.sidebar h2 {
+                text-align: center;
+                padding: 20px 0;
+                border-bottom: 1px solid #34495e;
+            }
+
+            nav.sidebar ul {
+                list-style: none;
+                flex: 1;
+                padding-top: 20px;
+            }
+
+                nav.sidebar ul li {
+                    padding: 15px 20px;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                }
+
+                    nav.sidebar ul li:hover, nav.sidebar ul li.active {
+                        background: #34495e;
+                    }
+
+        /* Top bar */
+        header.topbar {
+            grid-column: 2;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Footer */
+        footer.footer {
+            grid-column: 2;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 -1px 4px rgba(0,0,0,0.1);
+            font-size: 14px;
+        }
+
+        /* Main content */
+        main.main {
+            grid-column: 2;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        /* Cards */
+        .card {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            table th, table td {
+                padding: 12px;
+                border-bottom: 1px solid #ddd;
+                text-align: left;
+            }
+
+            table th {
+                background: #ecf0f1;
+            }
+
+        /* Modern CRUD Icons */
+        .crud-icons {
+            display: flex;
+            gap: 8px;
+        }
+
+            .crud-icons i {
+                cursor: pointer;
+                width: 32px;
+                height: 32px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                transition: all 0.2s ease;
+                font-size: 16px;
+                color: #fff;
+            }
+
+            .crud-icons .view {
+                background: #2ecc71;
+            }
+
+            .crud-icons .edit {
+                background: #3498db;
+            }
+
+            .crud-icons .delete {
+                background: #e74c3c;
+            }
+
+            .crud-icons i:hover {
+                transform: scale(1.15);
+                box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+            }
+        /* Shared minimal form styles */
+        form, .add-category {
+            margin-bottom: 20px;
+        }
+
+        input[type="text"], input.form-control {
+            padding: 6px 10px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            width: 250px;
+            max-width: 100%;
+        }
+
+        button, a.btn {
+            padding: 6px 12px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            background-color: #f0f0f0;
+            color: #333;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+            button:hover, a.btn:hover {
+                background-color: #e0e0e0;
+            }
+
+        .mb-3 {
+            margin-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+
+        .text-danger {
+            color: #c00;
+            font-size: 12px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <h2>Admin Panel</h2>
+        <ul class="nav-list">
+            <li>
+                <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                    <i class="fa fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+
+            <li>
+                <a asp-area="Admin" asp-controller="Blog" asp-action="Index">
+                    <i class="fa fa-newspaper"></i>
+                    <span>Blogs</span>
+                </a>
+            </li>
+
+            <li>
+                <a asp-area="Admin" asp-controller="Product" asp-action="Index">
+                    <i class="fa fa-box"></i>
+                    <span>Products</span>
+                </a>
+            </li>
+
+            <li>
+                <a asp-area="Admin" asp-controller="Category" asp-action="Index">
+                    <i class="fa fa-tags"></i>
+                    <span>Categories</span>
+                </a>
+            </li>
+
+            <li>
+                <a asp-area="Admin" asp-controller="Expert" asp-action="Index">
+                    <i class="fa fa-users"></i>
+                    <span>Experts</span>
+                </a>
+            </li>
+            <li>
+                <a asp-area="Admin" asp-controller="Slider" asp-action="Index">
+                    <i class="fa fa-users"></i>
+                    <span>Sliders</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+
+    <!-- Top bar -->
+    <header class="topbar">
+        <span>Admin Name <i class="fa fa-user-circle"></i></span>
+        <span><i class="fa fa-bell"></i></span>
+    </header>
+    <div>
+        @RenderBody()
+        @RenderSection("Scripts", required: false)
+    </div>
+    <footer class="footer">
+        &copy; 2025 Admin Panel. All Rights Reserved.
+    </footer>
+
+    <script>
+        // Sidebar navigation logic
+        const sections = document.querySelectorAll('.section');
+        const links = document.querySelectorAll('.sidebar ul li');
+
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                links.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                sections.forEach(s => s.style.display = 'none');
+                const id = link.dataset.section;
+                document.getElementById(id).style.display = 'block';
+            });
+        });
+    </script>
+
+</body>
+</html>

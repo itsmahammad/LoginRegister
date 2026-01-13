@@ -1,0 +1,156 @@
+﻿@model ProductCreateVM
+<style>
+    /* ===== Card ===== */
+    .card {
+        background: #ffffff;
+        padding: 25px 30px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+        max-width: 800px;
+        margin: 30px auto;
+    }
+
+        .card h3 {
+            margin-bottom: 25px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #1f2937;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 12px;
+        }
+
+    /* ===== Form Layout ===== */
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: #374151;
+        }
+
+    /* ===== Inputs ===== */
+    .form-control {
+        width: 100%;
+        padding: 11px 14px;
+        font-size: 14px;
+        border-radius: 8px;
+        border: 1px solid #d1d5db;
+        outline: none;
+        transition: all 0.2s ease;
+        background: #fff;
+    }
+
+        .form-control:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+    /* Textarea */
+    textarea.form-control {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    /* File Input */
+    input[type="file"].form-control {
+        padding: 8px;
+        cursor: pointer;
+    }
+
+    /* ===== Validation ===== */
+    .text-danger {
+        font-size: 13px;
+        margin-top: 4px;
+        display: block;
+    }
+
+    /* ===== Buttons ===== */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 22px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        text-decoration: none;
+    }
+
+    .btn-success {
+        background: #22c55e;
+        color: white;
+    }
+
+        .btn-success:hover {
+            background: #16a34a;
+        }
+
+    .btn-secondary {
+        background: #e5e7eb;
+        color: #374151;
+        margin-left: 10px;
+    }
+
+        .btn-secondary:hover {
+            background: #d1d5db;
+        }
+
+</style>
+<div class="card">
+    <h3>Create Product</h3>
+
+    <form asp-area="Admin"
+          asp-controller="Product"
+          asp-action="Create"
+          method="post"
+          enctype="multipart/form-data">
+
+        <div class="form-group">
+            <label asp-for="Name"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Price"></label>
+            <input asp-for="Price" type="number" step="0.01" class="form-control" />
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Description"></label>
+            <textarea asp-for="Description" class="form-control"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Category</label>
+            <select asp-for="CategoryId"
+                    asp-items="ViewBag.Categories"
+                    class="form-control">
+                <option value="">-- Select Category --</option>
+            </select>
+            <span asp-validation-for="CategoryId" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Images</label>
+            <input asp-for="Images"
+                   type="file"
+                   class="form-control"
+                   multiple />
+            <span asp-validation-for="Images" class="text-danger"></span>
+        </div>
+
+        <div style="margin-top:15px;">
+            <button type="submit" class="btn btn-success">Create</button>
+            <a asp-action="Index" class="btn btn-secondary">Back</a>
+        </div>
+    </form>
+</div>

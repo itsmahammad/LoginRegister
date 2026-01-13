@@ -1,0 +1,73 @@
+﻿@using FrontGeyindirme.ViewModels.Slider
+@model IEnumerable<SliderVM>
+
+<div id="sliders" class="section card">
+    <h3>Sliders</h3>
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <!-- ADD SLIDER -->
+    <div class="add-slider">
+        <form asp-area="Admin"
+              asp-controller="Slider"
+              asp-action="Add"
+              method="post"
+              enctype="multipart/form-data">
+
+            <input type="file" name="image" accept="image/*" />
+            <button type="submit">Add</button>
+        </form>
+    </div>
+
+    <!-- SLIDER TABLE -->
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Image</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var slider in Model)
+            {
+                <tr>
+                    <td>@slider.Id</td>
+
+                    <td>
+                        <img src="~/assets/img/@slider.ImageUrl"
+                             alt="Slider Image"
+                             style="width:120px; height:auto; border-radius:6px;" />
+                    </td>
+
+                    <td class="crud-icons">
+                        <!-- EDIT -->
+                        <a asp-area="Admin"
+                           asp-controller="Slider"
+                           asp-action="Edit"
+                           asp-route-id="@slider.Id">
+                            <i class="fa fa-pen edit" title="Edit"></i>
+                        </a>
+
+                        <!-- DELETE -->
+                        <form asp-area="Admin"
+                              asp-controller="Slider"
+                              asp-action="Delete"
+                              method="post"
+                              style="display:inline">
+                            <input type="hidden" name="id" value="@slider.Id" />
+                            <button type="submit" style="border:none; background:none; padding:0;">
+                                <i class="fa fa-trash-alt delete" title="Delete"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,136 @@
+﻿@model IEnumerable<ProductVM>
+<style>
+    /* ===== CRUD Actions ===== */
+    .crud-actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+
+    /* Base button */
+    .crud-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+        transition: all 0.2s ease;
+    }
+
+        /* View */
+        .crud-btn.view {
+            background: #e0f2fe;
+            color: #0284c7;
+        }
+
+            .crud-btn.view:hover {
+                background: #bae6fd;
+            }
+
+        /* Edit */
+        .crud-btn.edit {
+            background: #ecfeff;
+            color: #0ea5a4;
+        }
+
+            .crud-btn.edit:hover {
+                background: #cffafe;
+            }
+
+        /* Delete */
+        .crud-btn.delete {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+            .crud-btn.delete:hover {
+                background: #fecaca;
+            }
+
+    /* Remove default form spacing */
+    .crud-form {
+        margin: 0;
+    }
+
+    /* Icons center nicely */
+    .crud-btn i {
+        pointer-events: none;
+    }
+
+</style>
+<div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>Products</h3>
+
+        <a asp-area="Admin"
+           asp-controller="Product"
+           asp-action="Create"
+           class="btn btn-primary">
+            + Create Product
+        </a>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Category</th>
+                <th>Image</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.Id</td>
+                    <td>@p.Name</td>
+                    <td>@p.Price</td>
+                    <td>@p.CategoryName</td>
+                    <td><img src="~/assets/img/@p.ImageUrl" alt="@p.Name" style="width:50px;height:50px" /></td>
+                    <td>
+                        <div class="crud-actions">
+                            <a asp-area="Admin"
+                               asp-controller="Product"
+                               asp-action="Details"
+                               asp-route-id="@p.Id"
+                               class="crud-btn view"
+                               title="View">
+                                <i class="fa fa-eye"></i>
+                            </a>
+
+                            <a asp-area="Admin"
+                               asp-controller="Product"
+                               asp-action="Edit"
+                               asp-route-id="@p.Id"
+                               class="crud-btn edit"
+                               title="Edit">
+                                <i class="fa fa-pen"></i>
+                            </a>
+
+                            <form asp-area="Admin"
+                                  asp-controller="Product"
+                                  asp-action="Delete"
+                                  asp-route-id="@p.Id"
+                                  method="post"
+                                  class="crud-form">
+
+                                <button type="submit" class="crud-btn delete" title="Delete">
+                                    <i class="fa fa-trash-alt"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+
+
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,62 @@
+﻿@model BlogDetailVM
+
+<div class="container my-5">
+
+    <!-- MAIN DETAIL -->
+    <div class="card shadow-sm mb-5">
+        
+        <div class="row g-0">
+            <div class="col-md-4">
+                @{ 
+                    var mainImage = Model.BlogImages?.FirstOrDefault(i => i.IsMain)?.ImageUrl 
+                                    ?? Model.BlogImages?.FirstOrDefault()?.ImageUrl 
+                                    ?? "placeholder.png";
+                }
+                <img src='@Url.Content($"~/assets/img/{mainImage}")' class="img-fluid rounded-start" alt="Main Image">
+                @if (Model.BlogImages != null && Model.BlogImages.Any())
+                {
+                    <div class="mt-3 d-flex gap-2">
+                        @foreach (var img in Model.BlogImages)
+                        {
+                            <img src='@Url.Content($"~/assets/img/{img.ImageUrl}")' class="img-thumbnail" style="width:60px; height:60px; object-fit:cover;" />
+                        }
+                    </div>
+                }
+            </div>
+            <div class="col-md-8">
+                <div class="card-body">
+                    <h2 class="card-title">@Model.Title</h2>
+
+                    <p class="text-muted mb-1"><strong>Janr:</strong> Drama, Action</p>
+                    <p class="text-muted mb-1"><strong>İl:</strong> @Model.CreatedAt.Year</p>
+                    <p class="text-muted mb-3"><strong>Reytinq:</strong> ⭐ 8.5</p>
+
+                    <p class="card-text">
+                        @Model.Description
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RELATED ITEMS -->
+
+    <div class="row g-4">
+        @if (Model.BlogImages != null && Model.BlogImages.Any())
+        {
+            @foreach (var img in Model.BlogImages)
+            {
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <img src="@Url.Content($"~/assets/img/{img.ImageUrl ?? "placeholder.png"}")" class="card-img-top">
+                        <div class="card-body">
+                            <h5 class="card-title">@Model.Title</h5>
+                            <p class="card-text small text-muted">@img.ImageUrl</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+
+</div>

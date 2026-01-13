@@ -1,0 +1,155 @@
+﻿@using FrontGeyindirme.ViewModels.Blog
+@model BlogCreateVM
+
+<style>
+    /* === CREATE BLOG PAGE === */
+    .create-blog-container {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 30px 35px;
+        background: #ffffff;
+        border-radius: 14px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+        .create-blog-container h3 {
+            margin-bottom: 25px;
+            font-size: 24px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        /* === FORM GROUP === */
+        .create-blog-container form > div {
+            margin-bottom: 20px;
+        }
+
+        /* === LABELS === */
+        .create-blog-container label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        /* === INPUTS === */
+        .create-blog-container input[type="text"],
+        .create-blog-container textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.2s ease;
+        }
+
+        .create-blog-container textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+            .create-blog-container input:focus,
+            .create-blog-container textarea:focus {
+                outline: none;
+                border-color: #2563eb;
+                box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+            }
+
+        /* === FILE INPUTS === */
+        .create-blog-container input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px dashed #d1d5db;
+            border-radius: 10px;
+            background: #f9fafb;
+            cursor: pointer;
+        }
+
+            .create-blog-container input[type="file"]:hover {
+                border-color: #2563eb;
+            }
+
+        /* === VALIDATION === */
+        .create-blog-container span {
+            font-size: 13px;
+            color: #dc2626;
+        }
+
+    /* === BUTTONS === */
+    .create-blog-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+        .create-blog-actions button {
+            padding: 10px 22px;
+            border-radius: 8px;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            background: #2563eb;
+            color: #ffffff;
+            transition: 0.2s ease;
+        }
+
+            .create-blog-actions button:hover {
+                background: #1d4ed8;
+            }
+
+        .create-blog-actions a {
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-size: 14px;
+            text-decoration: none;
+            color: #374151;
+            background: #e5e7eb;
+            transition: 0.2s ease;
+        }
+
+            .create-blog-actions a:hover {
+                background: #d1d5db;
+            }
+</style>
+<div class="create-blog-container">
+    <h3>Create Blog</h3>
+
+    <form asp-area="Admin"
+          asp-controller="Blog"
+          asp-action="Create"
+          method="post"
+          enctype="multipart/form-data">
+
+        <div class="form-group">
+            <label>Title</label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Description</label>
+            <textarea asp-for="Description" class="form-control"></textarea>
+            <span asp-validation-for="Description"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Main Image</label>
+            <input asp-for="MainImage" type="file" accept="image/*" />
+            <span asp-validation-for="MainImage"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Gallery Images</label>
+            <input asp-for="GalleryImages" type="file" multiple accept="image/*" />
+        </div>
+
+        <div class="create-blog-actions">
+            <button type="submit">Create</button>
+            <a asp-action="Index">Cancel</a>
+        </div>
+    </form>
+</div>
+

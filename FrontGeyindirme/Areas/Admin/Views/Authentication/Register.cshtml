@@ -1,0 +1,141 @@
+﻿@using FrontGeyindirme.ViewModels.Authentication
+@model RegisterVM
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<style>
+    body {
+        background: #f5f6fa;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .register-container {
+        max-width: 420px;
+        width: 100%;
+        margin: 80px auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0,0,0,.08);
+        display: flex;
+        flex-direction: column;
+    }
+
+
+    h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #2c3e50;
+    }
+
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 18px;
+    }
+
+    label {
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: #34495e;
+    }
+
+    input {
+        width: 100% !important;
+        padding: 12px 10px;
+        font-size: 15px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        box-sizing: border-box; /* crucial */
+        height: 42px; /* force same height */
+    }
+
+
+        input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+    .text-danger {
+        font-size: 13px;
+        color: #e74c3c;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 12px;
+        background: #3498db;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+
+        .btn-submit:hover {
+            background: #2980b9;
+        }
+
+    .login-link {
+        text-align: center;
+        margin-top: 18px;
+    }
+
+        .login-link a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 500;
+        }
+    /* Ensure validation messages don't shrink input width */
+    span.text-danger {
+        display: block;
+        margin-top: 3px;
+    }
+
+</style>
+
+<div class="register-container">
+    <h2>Create Account</h2>
+
+    <form asp-action="Register" method="post">
+
+        <div class="form-group">
+            <label asp-for="FullName"></label>
+            <input asp-for="FullName" />
+            <span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="ConfirmPassword"></label>
+            <input asp-for="ConfirmPassword" />
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn-submit">Register</button>
+        <br />  <br />
+        <div asp-validation-summary="ModelOnly" class="text-danger"> </div>
+        <div class="login-link">
+            Already have an account?
+            <a asp-area="Admin" asp-controller="Authentication" asp-action="Login">Login</a>
+        </div>
+    </form>
+</div>
+

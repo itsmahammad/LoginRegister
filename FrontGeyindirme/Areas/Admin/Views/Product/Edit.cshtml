@@ -1,0 +1,230 @@
+﻿@model ProductUpdateVM
+
+<style>
+    .card {
+        background: #fff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+        max-width: 900px;
+        margin: 30px auto;
+    }
+
+        .card h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #1f2937;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 10px;
+        }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+        .form-group label {
+            font-weight: 500;
+            display: block;
+            margin-bottom: 6px;
+            color: #374151;
+        }
+
+    .form-control {
+        width: 100%;
+        padding: 11px 14px;
+        border-radius: 8px;
+        border: 1px solid #d1d5db;
+        outline: none;
+        transition: all 0.2s ease;
+    }
+
+        .form-control:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+        }
+
+    textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    .text-danger {
+        font-size: 13px;
+        margin-top: 4px;
+        display: block;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 22px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.2s;
+    }
+
+    .btn-success {
+        background: #22c55e;
+        color: white;
+    }
+
+        .btn-success:hover {
+            background: #16a34a;
+        }
+
+    .btn-secondary {
+        background: #e5e7eb;
+        color: #374151;
+        margin-left: 10px;
+    }
+
+        .btn-secondary:hover {
+            background: #d1d5db;
+        }
+
+    .product-images {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+        .product-images .img-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .product-images img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+            .product-images img.main {
+                border-color: #2563eb;
+            }
+
+    .remove-btn {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        background: #dc2626;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 22px;
+        height: 22px;
+        cursor: pointer;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .radio-main {
+        position: absolute;
+        bottom: 4px;
+        left: 4px;
+    }
+</style>
+
+<div class="card">
+    <h3>Update Product</h3>
+
+    <form asp-action="Edit" asp-area="Admin" method="post" enctype="multipart/form-data">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="form-group">
+            <label asp-for="Name"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Price"></label>
+            <input asp-for="Price" type="number" step="0.01" class="form-control" />
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Description"></label>
+            <textarea asp-for="Description" class="form-control"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Category</label>
+            <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-control">
+                <option value="">-- Select Category --</option>
+            </select>
+            <span asp-validation-for="CategoryId" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Existing Images</label>
+            <div class="product-images">
+                @if (Model.ExistingImages != null && Model.ExistingImages.Any())
+                {
+                    @for (int i = 0; i < Model.ExistingImages.Count; i++)
+                    {
+                        var img = Model.ExistingImages[i];
+                        <div class="img-wrapper" data-image-id="@img.Id">
+                            <img src="@Url.Content($"~/assets/img/{img.ImageUrl}")" class="@(img.IsMain ? "main" : "")" alt="@img.ImageUrl" />
+                            <button type="button" class="remove-btn" onclick="removeImage(@img.Id); return false;">×</button>
+                            <div class="radio-main">
+                                <input type="radio" name="MainImageId" value="@img.Id" @(img.IsMain ? "checked" : "") /> Main
+                            </div>
+                        </div>
+                    }
+                }
+                @if (Model.ExistingImages == null || !Model.ExistingImages.Any())
+                {
+                    <p style="color: #9ca3af; font-size: 14px;">No images yet. Upload new images below.</p>
+                }
+            </div>
+        </div>
+
+        <input type="hidden" id="imagesToDeleteInput" name="imagesToDeleteInput" value="" />
+
+        <div class="form-group">
+            <label>Upload New Images</label>
+            <input asp-for="NewImages" type="file" class="form-control" multiple accept="image/*" />
+            <small style="color:#6b7280;">You can upload multiple new images.</small>
+        </div>
+
+        <div style="margin-top:15px;">
+            <button type="submit" class="btn btn-success">Update</button>
+            <a asp-action="Index" class="btn btn-secondary">Back</a>
+        </div>
+
+    </form>
+</div>
+
+@section Scripts {
+
+    <script>
+        function removeImage(id){
+            let input = document.getElementById('imagesToDeleteInput');
+            
+            let ids = input.value ? input.value.split(',').map(x => x.trim()).filter(x => x) : [];
+            if(!ids.includes(id.toString())){
+                ids.push(id.toString());
+            }
+            input.value = ids.join(',');
+
+            console.log('Images to delete:', input.value);
+
+            const wrapper = document.querySelector(`.img-wrapper[data-image-id="${id}"]`);
+            if(wrapper) wrapper.remove();
+        }
+    </script>
+}
